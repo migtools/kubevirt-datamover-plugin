@@ -813,6 +813,7 @@ func (p *PluginPVCPodCache) getVolumeHelperWithCache(backup *velerov1.Backup, cr
 		crClient,
 		log,
 		p.pvcPodCache,
+		nil,
 	)
 	if err != nil {
 		return nil, fmt.Errorf("failed to create VolumeHelper: %w", err)

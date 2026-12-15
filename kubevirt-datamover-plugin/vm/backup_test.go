@@ -551,6 +551,14 @@ func (s *stubVolumeHelper) GetActionParameters(runtime.Unstructured, schema.Grou
 	return false, "", nil, nil
 }
 
+func (s *stubVolumeHelper) GetSnapshotClass(runtime.Unstructured, schema.GroupResource) (string, error) {
+	return "", nil
+}
+
+func (s *stubVolumeHelper) GetDataMoverFromActionParameters(runtime.Unstructured, schema.GroupResource) string {
+	return ""
+}
+
 // vmWithPVCVolumes returns a running test VM whose template has one PVC
 // volume per name in pvcNames (volume name == PVC name for simplicity).
 func vmWithPVCVolumes(namespace, name string, pvcNames ...string) *kvcore.VirtualMachine {
