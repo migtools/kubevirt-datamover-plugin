@@ -16,7 +16,7 @@ package main
 
 import (
 	"github.com/sirupsen/logrus"
-	veleroplugin "github.com/vmware-tanzu/velero/pkg/plugin/framework"
+	veleroplugin "github.com/velero-io/velero/pkg/plugin/framework"
 
 	"github.com/migtools/kubevirt-datamover-plugin/kubevirt-datamover-plugin/pvc"
 	"github.com/migtools/kubevirt-datamover-plugin/kubevirt-datamover-plugin/vm"
