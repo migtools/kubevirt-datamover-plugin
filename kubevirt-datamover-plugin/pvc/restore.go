@@ -40,9 +40,9 @@ import (
 	"k8s.io/utils/ptr"
 	crclient "sigs.k8s.io/controller-runtime/pkg/client"
 
-	velerov1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v1"
-	velerov2alpha1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v2alpha1"
-	"github.com/vmware-tanzu/velero/pkg/plugin/velero"
+	velerov1 "github.com/velero-io/velero/pkg/apis/velero/v1"
+	velerov2alpha1 "github.com/velero-io/velero/pkg/apis/velero/v2alpha1"
+	"github.com/velero-io/velero/pkg/plugin/velero"
 
 	controllercommon "github.com/migtools/kubevirt-datamover-controller/pkg/common"
 	"github.com/migtools/kubevirt-datamover-plugin/kubevirt-datamover-plugin/clients"
@@ -257,7 +257,7 @@ func (p *RestorePlugin) Execute(input *velero.RestoreItemActionExecuteInput) (*v
 // velerov1.DynamicPVRestoreLabel ("velero.io/dynamic-pv-restore") --
 // Velero's own stable, already-exported constant for exactly this purpose
 // (used by Velero's built-in vendored CSI restore action,
-// vendor/github.com/vmware-tanzu/velero/pkg/restore/actions/csi/pvc_action.go,
+// vendor/github.com/velero-io/velero/pkg/restore/actions/csi/pvc_action.go,
 // restoreFromDataUploadResult). Setting spec.selector makes Kubernetes skip
 // dynamic provisioning entirely -- the PVC just sits Pending, regardless of
 // the target StorageClass's volumeBindingMode -- until something later

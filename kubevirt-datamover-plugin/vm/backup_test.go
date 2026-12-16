@@ -39,9 +39,9 @@ import (
 	crclient "sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	velerov1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v1"
-	velerov2alpha1 "github.com/vmware-tanzu/velero/pkg/apis/velero/v2alpha1"
-	"github.com/vmware-tanzu/velero/pkg/plugin/velero"
+	velerov1 "github.com/velero-io/velero/pkg/apis/velero/v1"
+	velerov2alpha1 "github.com/velero-io/velero/pkg/apis/velero/v2alpha1"
+	"github.com/velero-io/velero/pkg/plugin/velero"
 
 	kvcore "kubevirt.io/api/core/v1"
 
@@ -549,6 +549,14 @@ func (s *stubVolumeHelper) ShouldPerformFSBackup(corev1.Volume, corev1.Pod) (boo
 
 func (s *stubVolumeHelper) GetActionParameters(runtime.Unstructured, schema.GroupResource) (bool, string, map[string]any, error) {
 	return false, "", nil, nil
+}
+
+func (s *stubVolumeHelper) GetSnapshotClass(runtime.Unstructured, schema.GroupResource) (string, error) {
+	return "", nil
+}
+
+func (s *stubVolumeHelper) GetDataMoverFromActionParameters(runtime.Unstructured, schema.GroupResource) string {
+	return ""
 }
 
 // vmWithPVCVolumes returns a running test VM whose template has one PVC
